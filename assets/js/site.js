@@ -1,8 +1,7 @@
 (function () {
   "use strict";
 
-  const THEME_KEY = "template_doc_theme";
-  const CHECKLIST_KEY = "template_doc_meeting_checklist_v1";
+  const THEME_KEY = "qr_gen_theme";
 
   /* 1. Theme Management */
   function getPreferredTheme() {
@@ -47,135 +46,9 @@
     }, 2600);
   }
 
-  async function copyText(text, successMsg) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-      showToast(successMsg || "คัดลอกข้อความเรียบร้อยแล้ว");
-      return true;
-    } catch {
-      showToast("ไม่สามารถคัดลอกได้ กรุณาคัดลอกด้วยตนเอง");
-      return false;
-    }
-  }
-
-  /* 3. Mobile Nav Drawer */
-  function initMobileNav() {
-    const openBtn = document.querySelector("[data-mobile-open]");
-    const drawer = document.getElementById("mobile-nav-drawer");
-    if (!openBtn || !drawer) return;
-    const closeBtn = drawer.querySelector("[data-mobile-close]");
-
-    function close() {
-      drawer.hidden = true;
-      openBtn.setAttribute("aria-expanded", "false");
-      openBtn.focus();
-    }
-
-    openBtn.addEventListener("click", () => {
-      drawer.hidden = false;
-      openBtn.setAttribute("aria-expanded", "true");
-      if (closeBtn) closeBtn.focus();
-    });
-
-    if (closeBtn) closeBtn.addEventListener("click", close);
-    drawer.addEventListener("click", (e) => {
-      if (e.target === drawer) close();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !drawer.hidden) close();
-    });
-  }
-
-  /* 4. Slide-over Template Preview Drawer */
-  let lastDrawerTrigger = null;
-  function openPreviewDrawer(docId, triggerEl) {
-    const doc = (window.TEMPLATES_DATA || []).find((d) => d.id === docId);
-    const backdrop = document.getElementById("preview-drawer");
-    if (!doc || !backdrop) return;
-    lastDrawerTrigger = triggerEl || document.activeElement;
-
-    backdrop.querySelector("[data-drawer-eyebrow]").textContent = `TEMPLATE ${doc.id} · ${doc.category}`;
-    backdrop.querySelector("[data-drawer-title]").textContent = doc.title;
-    backdrop.querySelector("[data-drawer-summary]").textContent = doc.whenToUse;
-
-    const linesEl = backdrop.querySelector("[data-drawer-lines]");
-    linesEl.innerHTML = "";
-    doc.sections.forEach((sec) => {
-      const li = document.createElement("li");
-      li.className = "paper-line" + (sec.isHeading ? " paper-line--heading" : "");
-      li.textContent = sec.text;
-      linesEl.appendChild(li);
-    });
-
-    const dlBtn = backdrop.querySelector("[data-drawer-download]");
-    dlBtn.href = doc.file;
-    dlBtn.setAttribute("download", doc.downloadName);
-
-    const detailBtn = backdrop.querySelector("[data-drawer-detail]");
-    detailBtn.href = `template-detail.html?doc=${doc.id}`;
-
-    const copyBtn = backdrop.querySelector("[data-drawer-copy]");
-    copyBtn.onclick = () => copyText(doc.boilerplateText, `คัดลอกข้อความต้นแบบ "${doc.title}" แล้ว`);
-
-    backdrop.hidden = false;
-    const closeBtn = backdrop.querySelector("[data-drawer-close]");
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closePreviewDrawer() {
-    const backdrop = document.getElementById("preview-drawer");
-    if (!backdrop || backdrop.hidden) return;
-    backdrop.hidden = true;
-    if (lastDrawerTrigger && typeof lastDrawerTrigger.focus === "function") {
-      lastDrawerTrigger.focus();
-    }
-  }
-
-  function initPreviewDrawer() {
-    const backdrop = document.getElementById("preview-drawer");
-    if (!backdrop) return;
-    const closeBtn = backdrop.querySelector("[data-drawer-close]");
-    if (closeBtn) closeBtn.addEventListener("click", closePreviewDrawer);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closePreviewDrawer();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !backdrop.hidden) closePreviewDrawer();
-    });
-  }
-
-  /* 5. Personal Meeting Prep Checklist (templates.html) */
-  function getChecklistState() {
-    try {
-      return JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}");
-    } catch {
-      return {};
-    }
-  }
-
-  function saveChecklistState(state) {
-    localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state));
-  }
-
   /* Expose shared utilities */
   window.SiteUI = {
-    copyText,
     showToast,
-    openPreviewDrawer,
-    closePreviewDrawer,
-    getChecklistState,
-    saveChecklistState,
     applyTheme
   };
 
@@ -189,7 +62,5 @@
         applyTheme(current === "dark" ? "light" : "dark");
       });
     });
-    initMobileNav();
-    initPreviewDrawer();
   });
 })();
