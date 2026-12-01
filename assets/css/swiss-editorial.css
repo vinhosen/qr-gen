@@ -1278,11 +1278,78 @@ p {
   overflow: hidden;
 }
 
+.qr-preview-stage.is-transparent {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(45deg, #E5E5E0 25%, transparent 25%),
+    linear-gradient(-45deg, #E5E5E0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #E5E5E0 75%),
+    linear-gradient(-45deg, transparent 75%, #E5E5E0 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
 .qr-preview-stage canvas {
   width: 100%;
   height: 100%;
   display: block;
+  image-rendering: crisp-edges;
   image-rendering: pixelated;
+}
+
+.qr-options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.segmented-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.seg-btn {
+  padding: 0.45rem 0.78rem;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+@media (hover: hover) {
+  .seg-btn:not([aria-pressed="true"]):hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+}
+
+.qr-spec-meta {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 0.65rem;
+  min-height: 1.2em;
+}
+
+.qr-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+  margin-top: 1rem;
 }
 
 .qr-placeholder {

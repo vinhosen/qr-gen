@@ -7,7 +7,7 @@
 - `index.html` — หน้าหลัก (Editorial Front Page & Archive Overview) พร้อมตัวกรองหมวดหมู่และ Quick Preview Drawer
 - `templates.html` — คลังเทมเพลตแบบแบ่งหน้าจอ (Structure Inspector) และ Checklist เตรียมจัดประชุม
 - `template-detail.html` — หน้าแสดงรายละเอียดเชิงลึกของแต่ละเอกสาร (`?doc=01` ถึง `06`) พร้อมข้อความต้นแบบที่คัดลอกได้
-- `qr-studio.html` — **DOBM QR Studio** (ปรับแต่งจาก [vinhosen/dobm-qr-studio](https://github.com/vinhosen/dobm-qr-studio) ให้เข้ากับระบบดีไซน์ Swiss Editorial)
+- `qr-studio.html` — **DOBM QR Studio** (ปรับแต่งจาก [vinhosen/dobm-qr-studio](https://github.com/vinhosen/dobm-qr-studio) ให้เข้ากับระบบดีไซน์ Swiss Editorial) รองรับการส่งออก QR Code แบบ Full-Bleed 1:1 ไร้ Quiet Zone ในรูปแบบ PNG (RGBA), SVG และ WebP ทุกความละเอียด
 - `guide.html` — คู่มือลำดับการเตรียมเอกสารราชการ + ตัวแปลงเลขไทย–อารบิก (`๐–๙` ↔ `0–9`) และตัวจัดรูปแบบวันที่ราชการไทย
 
 ## รายการเทมเพลตเอกสาร (.docx)
