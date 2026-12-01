@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Template_Doc & DOBM QR Studio — Swiss Editorial Design System
+   qr-gen & qr generator — Swiss Editorial Design System
    Blog / Editorial + Swiss 12-Col Grid + Multi-page + Interactive
    ========================================================================== */
 
@@ -879,7 +879,7 @@ p {
   }
 }
 
-/* Editorial Banner for DOBM QR Studio */
+/* Editorial Banner for qr generator */
 .feature-strip {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -1149,7 +1149,7 @@ p {
   gap: 1rem;
 }
 
-/* DOBM QR Studio Page (qr-studio.html) */
+/* qr generator Page (qr-studio.html) */
 .qr-workspace {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;

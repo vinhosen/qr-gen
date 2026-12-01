@@ -55,13 +55,13 @@
   }
 
   function sanitizeBaseFilename(rawName) {
-    if (typeof rawName !== "string") return "dobm-qr-code";
+    if (typeof rawName !== "string") return "qr-gen";
     const cleaned = rawName
       .trim()
       .replace(/[\\/:*?"<>|]/g, "-")
       .replace(/\.(png|svg|webp)$/i, "")
       .trim();
-    return cleaned || "dobm-qr-code";
+    return cleaned || "qr-gen";
   }
 
   function createQRMatrix(text, errorCorrection = "M", qrcodeFactory) {
